@@ -1,0 +1,21 @@
+<header class="topbar">
+  <a routerLink="/home" class="logo">Фриланс<span>Хаб</span></a>
+  <nav class="topnav">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Главная</a>
+    <a routerLink="/home/orders" routerLinkActive="active">Заказы</a>
+  </nav>
+  <div class="spacer"></div>
+  <ng-container *ngIf="auth.isLoggedIn(); else guest">
+    <a routerLink="/system" class="btn btn-sm">Личный кабинет</a>
+  </ng-container>
+  <ng-template #guest>
+    <a routerLink="/auth/login" class="btn btn-sm btn-ghost">Войти</a>
+    <a routerLink="/auth/register" class="btn btn-sm">Регистрация</a>
+  </ng-template>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">ФрилансХаб. Учебный проект на Angular</footer>

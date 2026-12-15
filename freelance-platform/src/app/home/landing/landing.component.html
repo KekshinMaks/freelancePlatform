@@ -1,0 +1,33 @@
+<section class="hero">
+  <div>
+    <h1>Найдите исполнителя для своей задачи</h1>
+    <p class="hero-lead">Опубликуйте заказ, получите отклики с ценой и ведите работу по понятным статусам до приёмки. Исполнители находят здесь заказы по своей специальности.</p>
+    <div class="row">
+      <a routerLink="/auth/register" class="btn btn-lg">Разместить заказ</a>
+      <a routerLink="/home/orders" class="btn btn-ghost btn-lg">Смотреть заказы</a>
+    </div>
+  </div>
+
+  <div class="hero-art" *ngIf="latest.length > 0">
+    <div class="hero-stack">
+      <app-order-ticket *ngFor="let o of latest" [order]="o"></app-order-ticket>
+    </div>
+    <p class="hero-more"><a routerLink="/home/orders">Все открытые заказы</a></p>
+  </div>
+  <p *ngIf="error" class="alert alert-error">{{ error }}</p>
+</section>
+
+<section class="section">
+  <h2>Как это работает</h2>
+  <ol class="steps">
+    <li *ngFor="let s of steps">
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.text }}</p>
+    </li>
+  </ol>
+</section>
+
+<section class="cta-band">
+  <h2>Вы исполнитель? Отправьте первый отклик сегодня</h2>
+  <a routerLink="/auth/register" class="btn btn-lg">Создать аккаунт</a>
+</section>

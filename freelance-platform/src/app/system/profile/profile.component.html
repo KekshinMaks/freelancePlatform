@@ -1,0 +1,25 @@
+<div class="page-head"><h1>Профиль</h1></div>
+
+<form class="panel form" [formGroup]="form" (ngSubmit)="save()" *ngIf="user">
+  <p class="muted">{{ user.email }} · {{ roleLabels[user.role] }}</p>
+
+  <label>Имя
+    <input class="input" formControlName="name">
+    <small class="err" *ngIf="form.controls.name.touched && form.controls.name.invalid">Минимум 2 символа</small>
+  </label>
+  <label>О себе
+    <textarea class="input" rows="4" formControlName="bio"></textarea>
+  </label>
+  <label *ngIf="isFreelancer">Навыки (через запятую)
+    <input class="input" formControlName="skills" placeholder="Angular, TypeScript, Figma">
+  </label>
+
+  <p class="alert alert-ok" *ngIf="message">{{ message }}</p>
+  <p class="alert alert-error" *ngIf="error">{{ error }}</p>
+
+  <div class="row between">
+    <button class="btn" type="submit">Сохранить</button>
+    <button class="btn btn-danger" type="button" *ngIf="!isAdmin" (click)="deleteAccount()">Удалить аккаунт</button>
+  </div>
+</form>
+<p class="alert alert-error" *ngIf="!user && error">{{ error }}</p>

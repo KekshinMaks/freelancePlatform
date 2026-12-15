@@ -1,0 +1,25 @@
+<div class="page-head">
+  <h1>Мои отклики</h1>
+</div>
+
+<p *ngIf="loading" class="muted">Загрузка…</p>
+<p *ngIf="error" class="alert alert-error">{{ error }}</p>
+
+<div class="list">
+  <div class="bid" *ngFor="let b of bids" [class.accepted]="b.status === 'accepted'">
+    <div class="row between">
+      <app-status-badge [status]="b.status"></app-status-badge>
+      <strong>{{ b.price | number: '1.0-0' }} ₽</strong>
+    </div>
+    <h3 class="mt"><a [routerLink]="['/system/orders', b.orderId]">{{ b.order?.title || 'Заказ №' + b.orderId }}</a></h3>
+    <p class="muted clamp">{{ b.message }}</p>
+    <div class="row">
+      <a class="btn btn-sm" [routerLink]="['/system/orders', b.orderId]">Открыть заказ</a>
+      <button class="btn btn-sm btn-danger" type="button" *ngIf="b.status === 'sent'" (click)="withdraw(b)">Отозвать</button>
+    </div>
+  </div>
+</div>
+
+<div class="empty" *ngIf="!loading && bids.length === 0">
+  Вы ещё не отправляли откликов. <a routerLink="/system/find">Найдите заказ</a> и предложите свою цену.
+</div>

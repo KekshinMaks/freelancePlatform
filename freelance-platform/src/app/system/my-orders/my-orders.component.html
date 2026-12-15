@@ -1,0 +1,26 @@
+<div class="page-head">
+  <h1>Мои заказы</h1>
+  <a class="btn" routerLink="/system/orders/new">Новый заказ</a>
+</div>
+
+<div class="filters">
+  <select class="input" aria-label="Статус" [(ngModel)]="statusFilter">
+    <option value="">Все статусы</option>
+    <option *ngFor="let s of statuses" [value]="s[0]">{{ s[1] }}</option>
+  </select>
+</div>
+
+<p *ngIf="loading" class="muted">Загрузка…</p>
+<p *ngIf="error" class="alert alert-error">{{ error }}</p>
+
+<div class="list">
+  <app-order-ticket *ngFor="let o of filtered" [order]="o" base="/system/orders" [showStatus]="true">
+    <a class="btn btn-sm btn-ghost" *ngIf="o.status === 'draft' || o.status === 'published'"
+       [routerLink]="['/system/orders', o.id, 'edit']">Изменить</a>
+    <button class="btn btn-sm btn-danger" type="button" (click)="remove(o)">Удалить</button>
+  </app-order-ticket>
+</div>
+
+<div class="empty" *ngIf="!loading && filtered.length === 0">
+  Здесь пока пусто. <a routerLink="/system/orders/new">Создайте первый заказ</a>, и он появится в списке.
+</div>

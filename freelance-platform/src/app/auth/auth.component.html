@@ -1,0 +1,21 @@
+<div class="auth-split">
+  <aside class="auth-brand">
+    <a routerLink="/home" class="logo">Фриланс<span>Хаб</span></a>
+    <div>
+      <h2>Опишите задачу, выберите исполнителя, примите работу</h2>
+      <ul class="auth-points">
+        <li>Заказчик публикует заказ и выбирает отклик</li>
+        <li>Исполнитель называет цену и пишет сообщение</li>
+        <li>Статус заказа виден обеим сторонам до самой приёмки</li>
+      </ul>
+    </div>
+    <span></span>
+  </aside>
+
+  <section class="auth-pane">
+    <div class="auth-form">
+      <router-outlet></router-outlet>
+    </div>
+    <a routerLink="/home" class="back">← На главную</a>
+  </section>
+</div>

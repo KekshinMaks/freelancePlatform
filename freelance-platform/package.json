@@ -1,0 +1,31 @@
+{
+  "name": "freelance-platform",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "api": "json-server --watch db.json --port 3000",
+    "start:all": "concurrently -n api,web -c yellow,cyan \"npm:api\" \"npm:start\"",
+    "build": "ng build"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/compiler": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/forms": "^19.2.0",
+    "@angular/platform-browser": "^19.2.0",
+    "@angular/router": "^19.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.0",
+    "@angular/cli": "^19.2.0",
+    "@angular/compiler-cli": "^19.2.0",
+    "concurrently": "^9.0.0",
+    "json-server": "0.17.4",
+    "typescript": "~5.7.2"
+  }
+}

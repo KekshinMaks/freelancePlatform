@@ -1,0 +1,22 @@
+<h1>Здравствуйте, {{ auth.user()?.name }}</h1>
+
+<p *ngIf="loading" class="muted">Загрузка…</p>
+
+<div class="stats" *ngIf="!loading">
+  <div class="stat" *ngFor="let s of stats">
+    <div class="stat-value">{{ s.value }}</div>
+    <div class="muted">{{ s.label }}</div>
+  </div>
+</div>
+
+<div class="row" *ngIf="auth.user()?.role === 'customer'">
+  <a class="btn" routerLink="/system/orders/new">Создать заказ</a>
+  <a class="btn btn-ghost" routerLink="/system/my-orders">Открыть мои заказы</a>
+</div>
+<div class="row" *ngIf="auth.user()?.role === 'freelancer'">
+  <a class="btn" routerLink="/system/find">Найти работу</a>
+  <a class="btn btn-ghost" routerLink="/system/my-bids">Открыть мои отклики</a>
+</div>
+<div class="row" *ngIf="auth.user()?.role === 'admin'">
+  <a class="btn" routerLink="/system/admin">Открыть админ-панель</a>
+</div>

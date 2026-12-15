@@ -1,0 +1,22 @@
+<div class="page-head">
+  <h1>Открытые заказы</h1>
+</div>
+
+<div class="filters">
+  <input class="input" type="search" placeholder="Поиск по названию и описанию" aria-label="Поиск" [(ngModel)]="search">
+  <select class="input" aria-label="Категория" [(ngModel)]="category">
+    <option value="">Все категории</option>
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+  </select>
+</div>
+
+<p *ngIf="loading" class="muted">Загрузка…</p>
+<p *ngIf="error" class="alert alert-error">{{ error }}</p>
+
+<div class="list">
+  <app-order-ticket *ngFor="let o of filtered" [order]="o"></app-order-ticket>
+</div>
+
+<div class="empty" *ngIf="!loading && !error && filtered.length === 0">
+  По этим условиям заказов нет. Сбросьте поиск или выберите другую категорию.
+</div>

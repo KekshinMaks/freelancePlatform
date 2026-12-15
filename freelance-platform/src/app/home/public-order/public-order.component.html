@@ -1,0 +1,20 @@
+<a routerLink="/home/orders" class="back">← Все заказы</a>
+
+<p *ngIf="loading" class="muted">Загрузка…</p>
+<p *ngIf="error" class="alert alert-error">{{ error }}</p>
+
+<article class="panel" *ngIf="order">
+  <div class="panel-top">
+    <span class="tag">{{ order.category }}</span>
+    <span class="price">{{ order.budget | number: '1.0-0' }} <small>₽</small></span>
+  </div>
+  <h1>{{ order.title }}</h1>
+  <p class="pre">{{ order.description }}</p>
+  <p class="muted">Заказчик {{ order.customerName }}, опубликован {{ order.createdAt | date: 'dd.MM.yyyy' }}</p>
+
+  <div class="row mt">
+    <button class="btn" type="button" (click)="openInSystem()">
+      {{ auth.isLoggedIn() ? 'Открыть в кабинете' : 'Войти и откликнуться' }}
+    </button>
+  </div>
+</article>

@@ -1,0 +1,23 @@
+<h1>Регистрация</h1>
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label>Имя
+    <input class="input" formControlName="name">
+    <small class="err" *ngIf="form.controls.name.touched && form.controls.name.invalid">Минимум 2 символа</small>
+  </label>
+  <label>Email
+    <input class="input" type="email" formControlName="email" autocomplete="username">
+    <small class="err" *ngIf="form.controls.email.touched && form.controls.email.invalid">Введите корректный email</small>
+  </label>
+  <label>Пароль
+    <input class="input" type="password" formControlName="password" autocomplete="new-password">
+    <small class="err" *ngIf="form.controls.password.touched && form.controls.password.invalid">Минимум 6 символов</small>
+  </label>
+  <fieldset class="roles">
+    <legend>Я хочу</legend>
+    <label class="radio"><input type="radio" formControlName="role" value="customer"> Размещать заказы</label>
+    <label class="radio"><input type="radio" formControlName="role" value="freelancer"> Выполнять заказы</label>
+  </fieldset>
+  <p class="alert alert-error" *ngIf="error">{{ error }}</p>
+  <button class="btn btn-block" type="submit" [disabled]="loading">{{ loading ? 'Создаём…' : 'Создать аккаунт' }}</button>
+</form>
+<p class="muted center">Уже есть аккаунт? <a routerLink="/auth/login">Войти</a></p>

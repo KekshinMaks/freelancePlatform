@@ -1,0 +1,35 @@
+<a routerLink="/system/my-orders" class="back">← Мои заказы</a>
+<div class="page-head"><h1>{{ isEdit ? 'Редактирование заказа' : 'Новый заказ' }}</h1></div>
+
+<form class="panel form" [formGroup]="form" (ngSubmit)="submit(false)">
+  <label>Название
+    <input class="input" formControlName="title" placeholder="Например: Сверстать лендинг">
+    <small class="err" *ngIf="form.controls.title.touched && form.controls.title.invalid">Минимум 5 символов</small>
+  </label>
+
+  <div class="grid grid-2">
+    <label>Категория
+      <select class="input" formControlName="category">
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </label>
+    <label>Бюджет, ₽
+      <input class="input" type="number" formControlName="budget">
+      <small class="err" *ngIf="form.controls.budget.touched && form.controls.budget.invalid">Минимум 100 ₽</small>
+    </label>
+  </div>
+
+  <label>Описание
+    <textarea class="input" rows="7" formControlName="description" placeholder="Что нужно сделать, сроки, требования"></textarea>
+    <small class="err" *ngIf="form.controls.description.touched && form.controls.description.invalid">Минимум 20 символов</small>
+  </label>
+
+  <p class="alert alert-error" *ngIf="error">{{ error }}</p>
+
+  <div class="row">
+    <button class="btn" type="button" [disabled]="saving" *ngIf="isDraft" (click)="submit(true)">Опубликовать</button>
+    <button class="btn btn-ghost" type="submit" [disabled]="saving">
+      {{ isDraft ? 'Сохранить как черновик' : 'Сохранить' }}
+    </button>
+  </div>
+</form>

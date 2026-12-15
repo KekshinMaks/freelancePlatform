@@ -1,0 +1,101 @@
+<a [routerLink]="isAdmin ? '/system/admin' : (isFreelancer ? '/system/find' : '/system/my-orders')" class="back">← Назад</a>
+
+<p *ngIf="loading" class="muted">Загрузка…</p>
+<p *ngIf="error" class="alert alert-error">{{ error }}</p>
+
+<ng-container *ngIf="order">
+  <article class="panel">
+    <ol class="stepper" *ngIf="stepIndex >= 0" aria-label="Ход выполнения заказа">
+      <li *ngFor="let s of steps; let i = index" [class.done]="i < stepIndex" [class.current]="i === stepIndex">
+        {{ s }}
+      </li>
+    </ol>
+
+    <div class="panel-top">
+      <div class="row">
+        <span class="tag">{{ order.category }}</span>
+        <app-status-badge [status]="order.status"></app-status-badge>
+      </div>
+      <span class="price">{{ order.budget | number: '1.0-0' }} <small>₽</small></span>
+    </div>
+
+    <h1>{{ order.title }}</h1>
+    <p class="pre">{{ order.description }}</p>
+    <p class="muted">
+      Заказчик {{ order.customerName }}, {{ order.createdAt | date: 'dd.MM.yyyy HH:mm' }}
+      <ng-container *ngIf="order.freelancerName">. Исполнитель {{ order.freelancerName }}</ng-container>
+    </p>
+
+    <!-- действия заказчика -->
+    <div class="row mt" *ngIf="isOwner">
+      <button class="btn" type="button" [disabled]="busy" *ngIf="order.status === 'draft'" (click)="setStatus('published')">Опубликовать</button>
+      <a class="btn btn-ghost" *ngIf="order.status === 'draft' || order.status === 'published'" [routerLink]="['/system/orders', order.id, 'edit']">Изменить</a>
+      <button class="btn" type="button" [disabled]="busy" *ngIf="order.status === 'review'" (click)="setStatus('done')">Принять работу</button>
+      <button class="btn btn-ghost" type="button" [disabled]="busy" *ngIf="order.status === 'review'" (click)="setStatus('revision')">Отправить на доработку</button>
+      <button class="btn btn-ghost" type="button" [disabled]="busy"
+              *ngIf="order.status === 'published' || order.status === 'in_progress'" (click)="setStatus('cancelled')">Отменить заказ</button>
+      <button class="btn btn-danger" type="button" (click)="removeOrder()">Удалить</button>
+    </div>
+
+    <!-- действия администратора -->
+    <div class="row mt" *ngIf="isAdmin && !isOwner">
+      <button class="btn btn-ghost" type="button" [disabled]="busy"
+              *ngIf="order.status !== 'cancelled' && order.status !== 'done'" (click)="setStatus('cancelled')">Отменить заказ</button>
+      <button class="btn btn-danger" type="button" (click)="removeOrder()">Удалить</button>
+    </div>
+
+    <!-- действия исполнителя -->
+    <div class="row mt" *ngIf="isAssignee">
+      <button class="btn" type="button" [disabled]="busy"
+              *ngIf="order.status === 'in_progress' || order.status === 'revision'" (click)="setStatus('review')">Сдать на проверку</button>
+      <span class="muted" *ngIf="order.status === 'review'">Заказчик проверяет работу</span>
+      <span class="muted" *ngIf="order.status === 'done'">Заказ выполнен и принят</span>
+    </div>
+  </article>
+
+  <!-- отклик исполнителя -->
+  <section class="section" *ngIf="isFreelancer && !isOwner">
+    <h2>Ваш отклик</h2>
+
+    <form class="panel form mt" *ngIf="canBid" [formGroup]="bidForm" (ngSubmit)="sendBid()">
+      <label>Ваша цена, ₽
+        <input class="input" type="number" formControlName="price">
+        <small class="err" *ngIf="bidForm.controls.price.touched && bidForm.controls.price.invalid">Минимум 100 ₽</small>
+      </label>
+      <label>Сообщение заказчику
+        <textarea class="input" rows="4" formControlName="message" placeholder="Расскажите об опыте и сроках"></textarea>
+        <small class="err" *ngIf="bidForm.controls.message.touched && bidForm.controls.message.invalid">Минимум 10 символов</small>
+      </label>
+      <div class="row"><button class="btn" type="submit">Отправить отклик</button></div>
+    </form>
+
+    <div class="bid mt" *ngIf="myBid as b" [class.accepted]="b.status === 'accepted'">
+      <div class="row between">
+        <app-status-badge [status]="b.status"></app-status-badge>
+        <strong>{{ b.price | number: '1.0-0' }} ₽</strong>
+      </div>
+      <p class="pre mt">{{ b.message }}</p>
+      <button class="btn btn-sm btn-danger" type="button" *ngIf="b.status === 'sent'" (click)="withdrawBid()">Отозвать отклик</button>
+    </div>
+
+    <p class="muted" *ngIf="!canBid && !myBid">Приём откликов по этому заказу закрыт.</p>
+  </section>
+
+  <!-- отклики для заказчика и администратора -->
+  <section class="section" *ngIf="isOwner || isAdmin">
+    <h2>Отклики: {{ bids.length }}</h2>
+    <div class="empty mt" *ngIf="bids.length === 0">Пока нет откликов. Они появятся здесь, как только исполнители отправят их.</div>
+
+    <div class="bid mt" *ngFor="let b of bids" [class.accepted]="b.status === 'accepted'">
+      <div class="row between">
+        <strong>{{ b.freelancerName }}</strong>
+        <span class="row"><app-status-badge [status]="b.status"></app-status-badge> <strong>{{ b.price | number: '1.0-0' }} ₽</strong></span>
+      </div>
+      <p class="pre mt">{{ b.message }}</p>
+      <div class="row" *ngIf="isOwner && b.status === 'sent' && order.status === 'published'">
+        <button class="btn btn-sm" type="button" [disabled]="busy" (click)="acceptBid(b)">Выбрать исполнителем</button>
+        <button class="btn btn-sm btn-ghost" type="button" (click)="rejectBid(b)">Отклонить</button>
+      </div>
+    </div>
+  </section>
+</ng-container>

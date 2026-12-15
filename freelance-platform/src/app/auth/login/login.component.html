@@ -1,0 +1,15 @@
+<h1>Вход</h1>
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label>Email
+    <input class="input" type="email" formControlName="email" autocomplete="username">
+    <small class="err" *ngIf="form.controls.email.touched && form.controls.email.invalid">Введите корректный email</small>
+  </label>
+  <label>Пароль
+    <input class="input" type="password" formControlName="password" autocomplete="current-password">
+    <small class="err" *ngIf="form.controls.password.touched && form.controls.password.invalid">Введите пароль</small>
+  </label>
+  <p class="alert alert-error" *ngIf="error">{{ error }}</p>
+  <button class="btn btn-block" type="submit" [disabled]="loading">{{ loading ? 'Входим…' : 'Войти' }}</button>
+</form>
+<p class="muted center">Нет аккаунта? <a routerLink="/auth/register">Зарегистрируйтесь</a></p>
+<p class="auth-hint">Демо-доступ: anna&#64;test.ru (заказчик), ivan&#64;test.ru (исполнитель), admin&#64;test.ru (администратор), пароль 123456</p>
