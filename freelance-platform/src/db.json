@@ -1,0 +1,169 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Анна Смирнова",
+      "email": "anna@test.ru",
+      "password": "123456",
+      "role": "customer",
+      "bio": "Владелица студии флористики",
+      "skills": []
+    },
+    {
+      "id": 2,
+      "name": "Иван Петров",
+      "email": "ivan@test.ru",
+      "password": "123456",
+      "role": "freelancer",
+      "bio": "Frontend-разработчик, 5 лет опыта",
+      "skills": [
+        "Angular",
+        "TypeScript",
+        "RxJS"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Мария Ковалёва",
+      "email": "maria@test.ru",
+      "password": "123456",
+      "role": "freelancer",
+      "bio": "UI/UX дизайнер",
+      "skills": [
+        "Figma",
+        "UI",
+        "Брендинг"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Олег Васильев",
+      "email": "oleg@test.ru",
+      "password": "123456",
+      "role": "customer",
+      "bio": "",
+      "skills": []
+    },
+    {
+      "id": 5,
+      "name": "Администратор",
+      "email": "admin@test.ru",
+      "password": "123456",
+      "role": "admin",
+      "bio": "Администратор и модератор платформы ФрилансХаб",
+      "skills": []
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "title": "Сверстать лендинг для цветочного магазина",
+      "description": "Нужен адаптивный лендинг по готовому макету в Figma: 5 блоков, форма заявки, анимации при прокрутке. Сроки — 2 недели.",
+      "category": "Разработка",
+      "budget": 25000,
+      "customerId": 1,
+      "customerName": "Анна Смирнова",
+      "status": "published",
+      "freelancerId": null,
+      "freelancerName": null,
+      "createdAt": "2026-11-03T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Логотип и фирменный стиль для кофейни",
+      "description": "Требуется логотип, цветовая палитра и шрифтовая пара. Нужны версии для вывески и соцсетей.",
+      "category": "Дизайн",
+      "budget": 18000,
+      "customerId": 1,
+      "customerName": "Анна Смирнова",
+      "status": "published",
+      "freelancerId": null,
+      "freelancerName": null,
+      "createdAt": "2026-11-05T10:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Статьи для блога о путешествиях",
+      "description": "10 статей по 5000 знаков о маршрутах по России. Нужен живой стиль и уникальность от 90%.",
+      "category": "Тексты",
+      "budget": 12000,
+      "customerId": 4,
+      "customerName": "Олег Васильев",
+      "status": "published",
+      "freelancerId": null,
+      "freelancerName": null,
+      "createdAt": "2026-11-07T10:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Telegram-бот для записи на услуги",
+      "description": "Бот для записи клиентов к мастеру с выбором времени и напоминаниями.",
+      "category": "Разработка",
+      "budget": 30000,
+      "customerId": 1,
+      "customerName": "Анна Смирнова",
+      "status": "in_progress",
+      "freelancerId": 2,
+      "freelancerName": "Иван Петров",
+      "createdAt": "2026-11-01T10:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Настройка контекстной рекламы",
+      "description": "Запуск и ведение рекламной кампании в Яндекс Директ на месяц.",
+      "category": "Маркетинг",
+      "budget": 15000,
+      "customerId": 4,
+      "customerName": "Олег Васильев",
+      "status": "draft",
+      "freelancerId": null,
+      "freelancerName": null,
+      "createdAt": "2026-11-09T10:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Монтаж промо-ролика",
+      "description": "Смонтировать 30-секундный ролик из готовых материалов, добавить титры и музыку.",
+      "category": "Видео и анимация",
+      "budget": 9000,
+      "customerId": 4,
+      "customerName": "Олег Васильев",
+      "status": "published",
+      "freelancerId": null,
+      "freelancerName": null,
+      "createdAt": "2026-11-10T10:00:00.000Z"
+    }
+  ],
+  "bids": [
+    {
+      "id": 1,
+      "orderId": 1,
+      "freelancerId": 2,
+      "freelancerName": "Иван Петров",
+      "price": 24000,
+      "message": "Делаю адаптивную вёрстку на Angular, портфолио пришлю в личные сообщения. Уложусь в 10 дней.",
+      "status": "sent",
+      "createdAt": "2026-11-04T12:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "orderId": 2,
+      "freelancerId": 3,
+      "freelancerName": "Мария Ковалёва",
+      "price": 17000,
+      "message": "Разработаю 3 концепции логотипа и подготовлю брендбук. Опыт в сфере HoReCa.",
+      "status": "sent",
+      "createdAt": "2026-11-06T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "orderId": 4,
+      "freelancerId": 2,
+      "freelancerName": "Иван Петров",
+      "price": 30000,
+      "message": "Сделаю бота на Node.js с интеграцией календаря.",
+      "status": "accepted",
+      "createdAt": "2026-11-02T12:00:00.000Z"
+    }
+  ]
+}
