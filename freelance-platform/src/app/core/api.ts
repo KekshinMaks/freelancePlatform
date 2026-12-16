@@ -1,1 +1,1 @@
-export const API_URL = 'https://freelanceplatform-q0wy.onrender.com';
+export const API_URL = 'https://freelanceplatform2.onrender.com';
